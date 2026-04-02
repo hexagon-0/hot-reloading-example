@@ -34,6 +34,12 @@ The Win32 API provides equivalent functionality:
 
 ## Caveats
 
+Hot-reloading is limited to logic (functions/instructions). Do not attempt to
+change the layout of your data structures; it would risk corruption since the
+memory stays the same between reloads. Implementing correct conversion between
+layouts is not trivial, and would probably require some form of runtime
+reflection.
+
 Your compiler may not be able to overwrite a DSO that is in use; in this case,
 your `main.c` should make a copy of it and load that instead of the original.
 
